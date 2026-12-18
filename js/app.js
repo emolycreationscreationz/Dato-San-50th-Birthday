@@ -366,11 +366,7 @@
     var form = $('#rsvpForm'), done = $('#rsvpDone'), err = $('#formError'), btn = $('#btnSubmit');
     var guests = $('#fGuests'), guestField = $('#guestField'), max = C.maxGuests || 6;
 
-    var closes = C.rsvpClosesAt ? new Date(C.rsvpClosesAt) : null;
-    if (closes && !isNaN(closes) && Date.now() > closes) {
-      form.hidden = true; $('#rsvpClosed').hidden = false;
-      return;
-    }
+    // The RSVP form stays open permanently, also after the RSVP date.
 
     function attendance() { var r = $('input[name="attendance"]:checked', form); return r ? r.value : ''; }
     // Meals always add up to the number of guests: vegetarian count, the rest non-vegetarian
